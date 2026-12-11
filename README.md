@@ -51,10 +51,26 @@ brain, so lean on it instead of re-explaining it:
 1. Fork this repo (or, if you've been added, make a branch), add `skills/<name>/SKILL.md`, and add a row
    to the table above.
 2. `python3 check.py` should print `ok` (the PR check runs it too).
-3. Open a pull request. A Cashflow Code teammate reviews it: does it work end to end on a real deal, does it
-   follow the rules above. Once merged, it's live for every member within ~10 minutes.
+3. Before opening it, try your skill: start a chat with the Cashflow Code connector on, paste your whole
+   `SKILL.md` and say "follow these instructions" on one of your deals. (The connector only serves merged skills,
+   so "use community skill <name>" works after the merge, not before.)
+4. Open a pull request. A Cashflow Code teammate reviews it (see below). Once merged, it's live for every member
+   within ~10 minutes.
 
 Improving someone else's skill? Open a PR too. The author is asked to review it.
+
+## Reviewing (Cashflow Code team)
+
+The connector only serves `main`, so a skill under review can't be run with "use community skill <name>" yet:
+
+1. In the PR, open the skill's `SKILL.md` and copy all of it.
+2. In a chat with the Cashflow Code connector on, paste it and say: "Follow these instructions on my deal <id>."
+   Use a real deal from your own space.
+3. Check: numbers come from the Deal Engine (not the AI's math), any page comes from the engine, it doesn't
+   restate or paste wiki text, nothing private is in the file, `author` and `github` are filled in, and the result
+   is something a member would actually use.
+4. Approve, or "Request changes" with what to fix (the author sees it on GitHub).
+5. After the merge, confirm it live: "use community skill <name>" (~10 minutes later).
 
 ## License
 
