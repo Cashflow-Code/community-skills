@@ -2,11 +2,12 @@
 name: lp-update
 description: Draft a quarterly update email to a deal's limited partners (investors) from the member's own deal files — what happened, the numbers from the Deal Engine, what's next. Use when the member says "use community skill lp-update".
 author: Cashflow Code team
+github: Cashflow-Code
 ---
 
 # lp-update
 
-A short, plain investor update for one deal. Example of a community skill: it sits on top of the brain.
+A short, plain investor update for one deal. It sits on top of the brain: Georgy's wiki for the how, the Deal Engine for the numbers.
 
 1. Ask which deal (list `deals/` if unsure) and which quarter. Ask the member for what only they know:
    occupancy now, big events (leases, repairs, refinance, capital calls), and anything the investors are waiting on.

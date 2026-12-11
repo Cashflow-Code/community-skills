@@ -1,36 +1,57 @@
 # Cashflow Code — Community Skills
 
-Skills written by Cashflow Code members and the team, sitting **on top of** the second brain
-(Georgy's wiki + the Deal Engine). Members reach them through the Cashflow Code connector
-(`https://mcp.cashflowcode.ai/mcp`), never from this repo.
+Skills written by Cashflow Code members, sitting **on top of** the Cashflow Code second brain
+(Georgy's playbook + the Deal Engine). Members use them through the Cashflow Code connector in whatever AI they
+use (Claude, ChatGPT, …). The skill text is public here. The playbook, the engine and members' deals are not.
 
-## Using one (members)
+## Using one
 
-Community skills never run on their own. Say it explicitly:
+Community skills never run on their own. Say it, in so many words:
 
 > **use community skill lp-update**
 
-The AI then loads that skill for this request only. Without that phrase it sticks to Cashflow Code's
-own skills. Ask "what community skills are there?" to see the list.
+Your AI loads that skill for that request only, and tells you who wrote it. Without that phrase it sticks to
+Cashflow Code's own skills. Ask *"what community skills are there?"* for the list.
 
-## Adding one
+| Skill | What it does | Author |
+|---|---|---|
+| [lp-update](skills/lp-update/SKILL.md) | Quarterly update email to a deal's investors, numbers from the Deal Engine | Cashflow Code team |
 
-1. `skills/<name>/SKILL.md` — `<name>` is lowercase letters, digits and dashes (it's what members type).
-2. Frontmatter:
-   ```yaml
-   ---
-   name: <name>                # same as the folder
-   description: One line: what it does and when to use it.
-   author: Member or team name
-   ---
-   ```
-3. The body is instructions for the member's AI. It runs on top of the brain, so:
-   - get numbers from the Deal Engine (`run`), never from the AI's own arithmetic;
-   - read Georgy's playbook with `search` / `read` (`brain/wiki/...`) and Cashflow Code's own skills
-     (`brain/skills/<name>`) instead of restating them;
-   - deal pages, decks and teasers come from the engine; a community skill never draws its own;
-   - no secrets, keys, member names or deal addresses in the skill.
-4. `python3 check.py` must pass (CI runs it), then open a PR. A Cashflow Code teammate reviews and merges.
+## Writing one
 
-Merging to `main` ships it: the connector's auto-deploy picks up new commits here within ~10 minutes.
-Only `skills/*/SKILL.md` is served; other files stay in the repo.
+A skill is one file of plain instructions for an AI: `skills/<name>/SKILL.md`.
+
+```markdown
+---
+name: underwriting-coach          # = the folder; lowercase, digits, dashes. Members type it.
+description: One or two lines: what it does and when to use it.
+author: Your Name                 # shown to every member who uses it
+github: your-github-username      # who to ask about it
+---
+
+# underwriting-coach
+
+Step-by-step instructions for the AI…
+```
+
+Write it for **any** AI, not one product: members run it in Claude, ChatGPT and others. It runs on top of the
+brain, so lean on it instead of re-explaining it:
+
+- **Numbers come from the Deal Engine** (the connector's `run`), never from the AI's own arithmetic.
+- **Georgy's playbook**: tell the AI to `search` the wiki ("search the wiki for how Georgy picks a cap rate")
+  or to follow one of Cashflow Code's own skills (`brain/skills/deal-engine`, `comps`, `deal-intake`, …).
+- **Pages** (deal page, deck, teaser) come from the engine. A community skill never draws its own.
+- The member's own files are `deals/<id>/…` and `me/…`. Save outputs there, and show the member before
+  anything leaves their hands (never send email for them).
+- **This repo is public.** No deal addresses, other members' names, numbers from Georgy's model, wiki text pasted in,
+  keys or passwords.
+
+## Sending it in
+
+1. Fork this repo (or, if you've been added, make a branch), add `skills/<name>/SKILL.md`, and add a row
+   to the table above.
+2. `python3 check.py` should print `ok` (the PR check runs it too).
+3. Open a pull request. A Cashflow Code teammate reviews it: does it work end to end on a real deal, does it
+   follow the rules above. Once merged, it's live for every member within ~10 minutes.
+
+Improving someone else's skill? Open a PR too. The author is asked to review it.
