@@ -55,3 +55,9 @@ brain, so lean on it instead of re-explaining it:
    follow the rules above. Once merged, it's live for every member within ~10 minutes.
 
 Improving someone else's skill? Open a PR too. The author is asked to review it.
+
+## License
+
+Every skill here is released under [CC BY 4.0](LICENSE): anyone may use and adapt it, crediting its author.
+By opening a pull request you agree that your skill is released under that license, credited to the `author`
+you name in it. You keep credit; Cashflow Code can run, edit and keep serving it to members.
