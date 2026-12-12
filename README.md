@@ -16,6 +16,7 @@ Cashflow Code's own skills. Ask *"what community skills are there?"* for the lis
 | Skill | What it does | Author |
 |---|---|---|
 | [lp-update](skills/lp-update/SKILL.md) | Quarterly update email to a deal's investors, numbers from the Deal Engine | Cashflow Code team |
+| [market-filter](skills/market-filter/SKILL.md) | Multifamily Market Filter: 23 tests on fresh data, each flagged green / yellow / red / not enough info, with a score | Cashflow Code team |
 
 ## Writing one
 
