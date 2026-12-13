@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate every skills/<name>/SKILL.md (the connector serves only skills that pass). Exit 1 on any problem."""
+"""Validate every skills/<name>/SKILL.md. Exit 1 on any problem."""
 import re
 import sys
 from pathlib import Path
@@ -7,7 +7,7 @@ from pathlib import Path
 NAME = re.compile(r"[a-z0-9][a-z0-9-]{0,47}")
 HANDLE = re.compile(r"@?[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})")
 PLACEHOLDER = {"your name", "member or team name", "name", "author", "tbd", "todo", "unknown", "anonymous"}
-MAX = 60_000          # the connector refuses bigger skills
+MAX = 60_000          # keep skills small enough for any AI to load
 SECRET = re.compile(r"(sk-[A-Za-z0-9]{20,}|rk_live_|ghp_[A-Za-z0-9]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY)")
 
 
