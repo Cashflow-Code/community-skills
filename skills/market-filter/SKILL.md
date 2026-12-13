@@ -120,7 +120,7 @@ Direction matters: a number that passes today but is getting worse (falling popu
 **Score** = (Greens + ½ × Yellows) ÷ (tests with a flag other than ⚪) × 100, rounded.
 **Coverage** = tests with data ÷ 23.
 
-**Rating** (same rule as the Cashflow Code app):
+**Rating:**
 - 3 or more gating tests Red → **Weak**.
 - 1–2 gating tests Red → **Average** if the score is ≥ 60, otherwise **Weak**.
 - No gating test Red → **Strong** at ≥ 80, **Average** at 60–79, **Weak** below 60.
@@ -155,21 +155,12 @@ Score <S>/100 · <Strong | Average | Weak | Not enough info> · 🟢 <g> 🟡 <y
 metro-level tests **once**, since they're the same for every ZIP in the metro and shouldn't be counted as differences.
 Then give one table per ZIP with only the submarket tests.
 
-If the member uses the Cashflow Code connector, save the report as `deals/<id>/market-filter.md` (for a deal) or `me/markets/<area>-<YYYY-MM-DD>.md`,
-and tell the member it's saved.
-
-**For a deal** (Deal Engine, quick read, underwriting review), also record the verdict in `deal.json` (or the
-listing) as `market.market_filter_pass`: `false` if any gating test is 🔴 or the rating is Weak; `null` (neutral,
-"market check pending") if any gating test is ⚪ or the rating is Not enough info; otherwise `true`. Add
-`market.market_filter` = `{"source": "market-filter skill", "as_of": "<date>", "rating": "<rating>", "score": <S>}`.
-
 ## 5. Next steps to suggest (pick what fits)
 
 - **How to read it:** look for a **neutral-to-good market** (the metro tests) and a **good-to-great submarket** (the
-  ZIP and tract tests). With the Cashflow Code connector, `search` the wiki for "choose a market" and "market filter" and explain in
-  Georgy's words.
+  ZIP and tract tests).
 - **If an area is weak:** test the neighboring ZIP, city or county at the same level, then work down from there. Stay
-  within about two hours' drive of home. Search the wiki for "choose a market" for the full order.
+  within about two hours' drive of home.
 - **Fill ⚪ and check 🔴:** a CoStar report on the submarket (ask a broker or lender to run one) for vacancy, supply and
   cap rate. Call three to five local property managers with the same questions and take the median. Look up job counts on
   Indeed and LinkedIn. Check SpotCrime at the street address. Get one insurance quote.
