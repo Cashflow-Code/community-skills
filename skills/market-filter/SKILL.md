@@ -86,21 +86,21 @@ census tract around the address.
 | 5 | Renter share | Submarket | ≥ 50% of occupied homes rented (45–49% is Green only if tests 2 and 13 are Green) | ACS table B25003 |
 | 6 | Unemployment | MSA | ≤ 5.0% **and** no more than 1.5 points above the US rate | BLS Local Area Unemployment Statistics (bls.gov/lau) |
 | 7 | Job openings | MSA | ≥ 25 open jobs per 1,000 residents | Job-site counts for the metro (Indeed, LinkedIn, often blocked: ask the member for the count) ÷ population × 1,000. Proxy: the state's job openings from BLS JOLTS ÷ state population × 1,000 |
-| 8 | Employer diversity | MSA | Top 5 employers ≤ 20% of jobs | Local economic-development "major employers" list ÷ BLS total nonfarm jobs |
+| 8 | Employer diversity | MSA | Top 5 employers ≤ 20% of jobs | Local economic-development "major employers" list ÷ BLS total nonfarm jobs. Employers, never industries: an industry mix (QCEW) is not this test, so no employer list = ⚪ |
 | 9 | Household income | Submarket | ≥ 110% of the US median | ACS table B19013 (ZCTA and US) |
 | 10 | Household income growth | Submarket, 3 yrs | ≥ US growth over the same years | ACS B19013, two vintages |
 | 11 | Household income growth | MSA, 3 yrs | ≥ 1.5% a year | ACS 1-year B19013 by metro, FRED |
-| 12 ⛔ | Vacancy | Submarket | ≤ 10% **and** not rising | CoStar or a broker/property-manager survey (best); the local apartment association's quarterly report; Marcus & Millichap, Berkadia, Northmarq or Cushman & Wakefield metro reports (metro = proxy); ACS B25004 rental vacancy only as a proxy (lags, counts houses) |
+| 12 ⛔ | Vacancy | Submarket | ≤ 10% **and** not rising. Rising = up more than 1.0 point from a year earlier in the same source (🔴); up 0.5–1.0 point = 🟡 at best; less is noise | CoStar or a broker/property-manager survey (best); the local apartment association's quarterly report; Marcus & Millichap, Berkadia, Northmarq or Cushman & Wakefield metro reports (metro = proxy); ACS B25004 rental vacancy only as a proxy (lags, counts houses) |
 | 13 | Rent growth | Submarket, 3 yrs | ≥ 3.0% a year | Zillow Observed Rent Index by ZIP (zillow.com/research/data), Apartment List, CoStar |
-| 14 ⛔ | Supply pipeline | Submarket | Apartment units under construction ≤ 2% of existing apartment units **and** last 12 months' absorption ≥ deliveries | Inventory: ACS B25024, units in buildings of 5+ units. Pipeline: CoStar, Yardi Matrix, the apartment association's pipeline list, broker reports, local news on permitted projects. Census building permits for 5+ unit buildings by county (HUD SOCDS) only as a proxy |
-| 15 | Median home price | MSA / ZIP | ≥ $150,000 **or** ≥ 60% of the US median, whichever is higher | Zillow Home Value Index, Redfin Data Center, FRED |
+| 14 ⛔ | Supply pipeline | Submarket | New apartment units (under construction, else a year of 5+ unit permits) ≤ 2% of the existing 5+ unit stock (🟡 to 3%, 🔴 above), **and**, where known, last 12 months' absorption ≥ deliveries | Inventory: ACS B25024, units in buildings of 5+ units. Pipeline: CoStar, Yardi Matrix, the apartment association's pipeline list, broker reports, local news on permitted projects. Census building permits for 5+ unit buildings by county (HUD SOCDS) only as a proxy |
+| 15 | Median home price | MSA / ZIP | ≥ 60% of the US median (same source, same month) | Zillow Home Value Index, Redfin Data Center, FRED |
 | 16 | Apartment rent vs house rent | Submarket | Apartment rent < single-family rent, for 1, 2 and 3 beds | Zillow Observed Rent Index, split into single-family and multifamily (metro level = proxy); listing medians for houses vs apartments by bed count (Zumper, Apartments.com, Rentometer: often blocked, ask the member) |
 | 17 | Apartment rent vs house payment | Submarket | Apartment rent < a typical house's full monthly payment, for 1–3 beds | Typical home value (Zillow ZHVI by ZIP; by bedroom count where Zillow has it), 5% down, a 30-year loan at Freddie Mac's current PMMS rate, plus property tax at the county's effective rate and insurance at the state's average homeowner premium. Show every input. No 1-bed house value: compare 1-bed apartments with the smallest home tier |
 | 18 ⛔ | Affordability | Tract | Rent × 12 ÷ household income ≤ 33% (rent ≤ income ÷ 36) | ACS tract tables B25064 (rent) and B19013 (income), JusticeMap |
 | 19 ⛔ | Cap rate spread | MSA | Market cap rate ≥ 10-year Treasury + 2.00 points | Treasury: FRED DGS10, 30-day average. Cap rate: CBRE, Marcus & Millichap, Berkadia or JLL surveys, or brokers not selling the deal |
 | 20 ⛔ | Landlord friendliness | State | Eviction ≤ 60 days; no rent control or rent caps in force or pending; deposit can be ≥ 1 month's rent | State statutes, Nolo landlord-tenant guides, Eviction Lab, NMHC rent-control tracker |
 | 21 | Crime | Tract / address | Safer than 70% of US neighborhoods (e.g. NeighborhoodScout crime index ≥ 70 on its 100 = safest scale); at an address, also no recent shootings and < 30 reports in the last 6 months | NeighborhoodScout, city-data.com crime index, FBI Crime Data Explorer (cde.ucr.cjis.gov) rates per 1,000 vs the US (below the US rate but no percentile = Yellow at best), SpotCrime or the city's crime map for the address |
-| 22 ⛔ | Climate risk | Address / tract | Outside the 100-year floodplain (FEMA zone X); FEMA National Risk Index risk score ≤ 60 out of 100 for wildfire, heat wave, hurricane, tornado and strong wind; insurable at normal terms | FEMA Flood Map (msc.fema.gov), FEMA National Risk Index by tract (hazards.fema.gov/nri), First Street (riskfactor.com) |
+| 22 ⛔ | Climate risk | Address / tract | Outside the 100-year floodplain (FEMA zone X), or for a tract at most 20% of it in the floodplain (🟡 to 35%); FEMA National Risk Index risk score ≤ 60 out of 100 for wildfire, heat wave, hurricane, tornado and strong wind (🟡 61–80, 🔴 above 80); insurable at normal terms | FEMA Flood Map (msc.fema.gov), FEMA National Risk Index by tract (hazards.fema.gov/nri), First Street (riskfactor.com) |
 | 23 ⛔ | Insurance inflation | State / MSA, 3 yrs | Property insurance premiums up ≤ 10% a year (CAGR) | State insurance-department rate filings and premium reports, NAIC average premium reports, a local commercial agent's view of the last 3 renewals. National CPI insurance series are a proxy only |
 
 ## 3. Flags, score, rating
@@ -124,6 +124,8 @@ Direction matters: a number that passes today but is getting worse (falling popu
 - 3 or more gating tests Red → **Weak**.
 - 1–2 gating tests Red → **Average** if the score is ≥ 60, otherwise **Weak**.
 - No gating test Red → **Strong** at ≥ 80, **Average** at 60–79, **Weak** below 60.
+- A gating test ⚪ (and none Red) → the market is **neutral**, not a pass: a Strong rating shows as **Average**, and the
+  summary names the gating tests still to check. It's never a fail for missing data either.
 - More than 11 tests ⚪ → the rating is **Not enough info**. Show the partial score, labeled partial.
 
 Show the sum so the member can check it, e.g. "(8 + ½×4) ÷ 18 = 56".
@@ -155,6 +157,11 @@ Then give one table per ZIP with only the submarket tests.
 
 If the member uses the Cashflow Code connector, save the report as `deals/<id>/market-filter.md` (for a deal) or `me/markets/<area>-<YYYY-MM-DD>.md`,
 and tell the member it's saved.
+
+**For a deal** (Deal Engine, quick read, underwriting review), also record the verdict in `deal.json` (or the
+listing) as `market.market_filter_pass`: `false` if any gating test is 🔴 or the rating is Weak; `null` (neutral,
+"market check pending") if any gating test is ⚪ or the rating is Not enough info; otherwise `true`. Add
+`market.market_filter` = `{"source": "market-filter skill", "as_of": "<date>", "rating": "<rating>", "score": <S>}`.
 
 ## 5. Next steps to suggest (pick what fits)
 
